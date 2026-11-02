@@ -24,6 +24,9 @@ on boot
     chown bluetooth bluetooth /sys/module/htc_bdaddress/parameters/bdaddress
     chmod 0660 /sys/module/htc_bdaddress/parameters/bdaddress
 
+    chown cameraserver cameraserver /sys/class/leds/torch_0/brightness
+    chmod 0660 /sys/class/leds/torch_0/brightness
+
 service vendor.htc_fw_link /vendor/bin/htc-fw-link.sh
     class core
     user root
@@ -32,6 +35,13 @@ service vendor.htc_fw_link /vendor/bin/htc-fw-link.sh
     oneshot
 
 service vendor.htc_wifi_mac /vendor/bin/htc-wifi-mac.sh
+    class core
+    user root
+    group system
+    disabled
+    oneshot
+
+service vendor.htc_torch_reenum /vendor/bin/sh -c "/vendor/bin/sleep 5; /vendor/bin/setprop ctl.restart cameraserver"
     class core
     user root
     group system
@@ -77,3 +87,4 @@ service vendor.qcamerasvr /vendor/bin/mm-qcamera-daemon
 
 on property:sys.boot_completed=1
     restart vendor.camera-provider-2-4
+    start vendor.htc_torch_reenum

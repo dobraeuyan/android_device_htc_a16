@@ -1,0 +1,21 @@
+cc_library_shared {
+    name: "camera.a16",
+    srcs: [
+        "camera_shim.cpp",
+    ],
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "32",
+    header_libs: [
+        "libhardware_headers",
+    ],
+    shared_libs: [
+        "libcamera_metadata",
+        "liblog",
+        "libdl",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

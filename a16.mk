@@ -18,7 +18,8 @@ PRODUCT_PACKAGES += \
     keystore.msm8909
 
 PRODUCT_PACKAGES += \
-    liblog_htc_shim
+    liblog_htc_shim \
+    camera.a16
 
 PRODUCT_COPY_FILES += \
     device/htc/a16/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom \

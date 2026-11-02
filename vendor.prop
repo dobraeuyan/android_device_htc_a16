@@ -1,5 +1,7 @@
 ro.sf.lcd_density=320
 
+ro.hardware.camera=a16
+
 ro.baseband.arch=msm
 
 ro.vendor.vm_bms.enabled=1
