@@ -55,6 +55,7 @@
 
     <ctl name="SPK" value="ZERO" />
     <ctl name="MICBIAS CAPLESS Switch" value="0" />
+    <ctl name="ADC1_INP1 Switch" value="0" />
     <ctl name="EAR PA Boost" value="DISABLE" />
     <ctl name="EAR PA Gain" value="POS_1P5_DB" />
     <ctl name="MI2S_RX Channels" value="Two" />
@@ -594,6 +595,7 @@
     </path>
 
     <path name="main-mic">
+        <ctl name="ADC1_INP1 Switch" value="1" />
         <ctl name="DEC1 MUX" value="ADC1" />
         <ctl name="IIR1 INP1 MUX" value="DEC1" />
     </path>
@@ -617,99 +619,79 @@
     </path>
 
     <path name="2nd-mic">
-        <ctl name="DEC1 MUX" value="ADC3" />
-        <ctl name="ADC2 MUX" value="INP3" />
-        <ctl name="IIR1 INP1 MUX" value="DEC1" />
+        <path name="main-mic" />
     </path>
 
     <path name="secondmic">
-        <path name="2nd-mic" />
-        <ctl name="ADC3 Volume" value="6" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
         <ctl name="DEC1 Volume" value="87" />
     </path>
 
     <path name="line-car-voice">
-        <path name="2nd-mic" />
-        <ctl name="ADC3 Volume" value="6" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
         <ctl name="DEC1 Volume" value="87" />
     </path>
 
     <path name="line-hw-voip">
-        <path name="2nd-mic" />
-        <ctl name="ADC3 Volume" value="6" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
         <ctl name="DEC1 Volume" value="87" />
     </path>
 
     <path name="speaker-dmic-endfire">
-        <path name="2nd-mic" />
-        <ctl name="ADC3 Volume" value="6" />
-        <ctl name="DEC1 Volume" value="87" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="DEC1 Volume" value="86" />
     </path>
 
     <path name="dual-mic">
-        <ctl name="DEC1 MUX" value="ADC1" />
-        <ctl name="DEC2 MUX" value="ADC2" />
-        <ctl name="ADC2 MUX" value="INP3" />
-        <ctl name="IIR1 INP1 MUX" value="DEC2" />
-        <ctl name="IIR1 INP1 MUX" value="DEC1" />
-        <ctl name="MI2S_TX Channels" value="Two" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="DEC1 Volume" value="84" />
     </path>
 
     <path name="dual-mic-inverse">
-        <ctl name="DEC1 MUX" value="ADC2" />
-        <ctl name="DEC2 MUX" value="ADC1" />
-        <ctl name="ADC2 MUX" value="INP3" />
-        <ctl name="IIR1 INP1 MUX" value="DEC1" />
-        <ctl name="IIR1 INP1 MUX" value="DEC2" />
-        <ctl name="MI2S_TX Channels" value="Two" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="DEC1 Volume" value="84" />
     </path>
 
     <path name="dmic-endfire">
-        <path name="dual-mic" />
-        <ctl name="ADC1 Volume" value="6" />
-        <ctl name="ADC3 Volume" value="6" />
-        <ctl name="DEC1 Volume" value="84" />
-        <ctl name="DEC2 Volume" value="84" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="DEC1 Volume" value="86" />
     </path>
 
     <path name="dmic-hac-endfire-sidetone">
-        <path name="dual-mic" />
-        <ctl name="ADC1 Volume" value="6" />
-        <ctl name="ADC3 Volume" value="6" />
-        <ctl name="DEC1 Volume" value="84" />
-        <ctl name="DEC2 Volume" value="84" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="DEC1 Volume" value="86" />
     </path>
 
     <path name="line-landscapecam">
-        <path name="dual-mic-inverse" />
-        <ctl name="ADC1 Volume" value="4" />
-        <ctl name="ADC3 Volume" value="4" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
         <ctl name="DEC1 Volume" value="88" />
-        <ctl name="DEC2 Volume" value="88" />
     </path>
 
     <path name="line-invertlandscapecam">
-        <path name="dual-mic" />
-        <ctl name="ADC1 Volume" value="4" />
-        <ctl name="ADC3 Volume" value="4" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
         <ctl name="DEC1 Volume" value="88" />
-        <ctl name="DEC2 Volume" value="88" />
     </path>
 
     <path name="line-portraitcam">
-        <path name="dual-mic" />
-        <ctl name="ADC1 Volume" value="4" />
-        <ctl name="ADC3 Volume" value="4" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
         <ctl name="DEC1 Volume" value="88" />
-        <ctl name="DEC2 Volume" value="88" />
     </path>
 
     <path name="handset-hw-voip">
-        <path name="dual-mic" />
-        <ctl name="ADC1 Volume" value="6" />
-        <ctl name="ADC3 Volume" value="6" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
         <ctl name="DEC1 Volume" value="84" />
-        <ctl name="DEC2 Volume" value="84" />
     </path>
 
     <path name="headphones-generic">
@@ -978,6 +960,7 @@
     </path>
 
     <path name="adc1">
+        <ctl name="ADC1_INP1 Switch" value="1" />
         <ctl name="DEC1 MUX" value="ADC1" />
     </path>
 
@@ -986,7 +969,9 @@
     </path>
 
     <path name="speaker-mic">
-        <path name="secondmic" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="DEC1 Volume" value="86" />
     </path>
 
     <path name="handset">
@@ -994,10 +979,12 @@
         <ctl name="RX1 MIX1 INP1" value="RX1" />
         <ctl name="RX1 Digital Volume" value="84" />
         <ctl name="RDAC2 MUX" value="RX1" />
+        <ctl name="EAR PA Gain" value="POS_6_DB" />
         <ctl name="EAR_S" value="Switch" />
     </path>
 
     <path name="handset-mic">
+        <ctl name="ADC1_INP1 Switch" value="1" />
         <ctl name="DEC1 MUX" value="ADC1" />
         <ctl name="IIR1 INP1 MUX" value="DEC1" />
         <ctl name="ADC1 Volume" value="8" />
@@ -1083,11 +1070,9 @@
     </path>
 
     <path name="camcorder-mic">
-        <path name="dual-mic" />
-        <ctl name="ADC1 Volume" value="6" />
-        <ctl name="ADC3 Volume" value="6" />
-        <ctl name="DEC1 Volume" value="84" />
-        <ctl name="DEC2 Volume" value="84" />
+        <path name="main-mic" />
+        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="DEC1 Volume" value="86" />
     </path>
 
     <path name="bt-sco-headset">
