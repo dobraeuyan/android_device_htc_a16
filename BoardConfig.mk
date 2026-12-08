@@ -16,12 +16,11 @@ TARGET_TAP_TO_WAKE_NODE := "/sys/android_touch/SMWP"
 
 BOARD_NFC_CHIPSET := pn548
 
-TARGET_LD_SHIM_LIBS += /vendor/bin/qseecomd|liblog_htc_shim.so
-
 TARGET_OTA_ASSERT_DEVICE := a16,a16wl,a16ul,a16dwgl,htc_a16,htc_a16wl,htc_a16ul,htc_a16dwgl
 
 TARGET_VENDOR_PROP += device/htc/a16/vendor.prop
 TARGET_VENDOR_PROP += device/qcom/msm8909-common/ril.prop
+CUSTOM_APNS_FILE := device/htc/a16/configs/apn/apns-conf-custom.xml
 
 TARGET_RECOVERY_FSTAB := device/htc/a16/rootdir/etc/recovery.fstab
 

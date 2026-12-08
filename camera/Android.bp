@@ -19,3 +19,19 @@ cc_library_shared {
         "-Werror",
     ],
 }
+
+cc_library_shared {
+    name: "libcamera_bus_shim",
+    srcs: [
+        "camera_bus_shim.cpp",
+    ],
+    vendor: true,
+    compile_multilib: "32",
+    shared_libs: [
+        "libdl",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

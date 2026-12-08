@@ -22,6 +22,35 @@ if [ ! -f "$HELPER" ]; then
 fi
 . "$HELPER"
 
+function blob_fixup() {
+    case "$1" in
+        vendor/bin/qseecomd | \
+        vendor/lib/libmmcamera2_sensor_modules.so)
+            sed -i 's|liblog\.so|libhlg\.so|g' "$2"
+            ;;
+
+        vendor/bin/rmt_storage_htc | \
+        vendor/lib/libtime_genoff.so)
+            sed -i 's|libc++\.so|libhlg\.so|g' "$2"
+            ;;
+
+        vendor/lib/libcneapiclient.so | \
+        vendor/lib/libcnefeatureconfig.so | \
+        vendor/lib/libstlport.so)
+            sed -i 's|libstdc++\.so\x00|libhlg.so\x00\x00\x00\x00|g' "$2"
+            ;;
+
+        vendor/lib/libawb_calibration.so)
+            sed -i 's|libui\.so\x00|libc.so\x00\x00|g' "$2"
+            sed -i 's|libutils\.so\x00|libc.so\x00\x00\x00\x00\x00|g' "$2"
+            sed -i 's|libbinder\.so\x00|libc.so\x00\x00\x00\x00\x00\x00|g' "$2"
+            sed -i 's|libmedia\.so\x00|libc.so\x00\x00\x00\x00\x00|g' "$2"
+            sed -i 's|libgui\.so\x00|libc.so\x00\x00\x00|g' "$2"
+            sed -i 's|libcamera_client\.so\x00|libc.so\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00|g' "$2"
+            ;;
+    esac
+}
+
 while [ "$1" != "" ]; do
     case $1 in
         -n | --no-cleanup )     CLEAN_VENDOR=false

@@ -6,9 +6,8 @@ mkdir -p "$LINK" 2>/dev/null || true
 
 umask 022
 
-for f in /mnt/vendor/fwmt/* /mnt/vendor/fwwc/*; do
-    [ -f "$f" ] && cp -f "$f" "$LINK/"
-done
+ln -sf /mnt/vendor/fwmt/* /mnt/vendor/fwwc/* "$LINK/"
+rm -f "$LINK/image"
 
 for r in /sys/bus/msm_subsys/devices/subsys*/restart_level; do
     [ -f "$r" ] && printf '%s' RELATED > "$r"

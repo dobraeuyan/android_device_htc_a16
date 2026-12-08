@@ -3,6 +3,7 @@ WITH_ADB_INSECURE := true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 $(call inherit-product, device/qcom/msm8909-common/ril.mk)
+$(call inherit-product, device/htc/a16/ril.mk)
 $(call inherit-product, vendor/qcom/msm8909-common/msm8909-ril-vendor.mk)
 
 $(call inherit-product, device/htc/a16/a16.mk)

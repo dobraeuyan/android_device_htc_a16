@@ -9,8 +9,11 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <hardware/camera.h>
 #include <hardware/camera_common.h>
 #include <hardware/hardware.h>
+#include <stdlib.h>
+#include <string>
 
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
@@ -20,9 +23,9 @@ extern "C" __attribute__((visibility("default"))) camera_module_t HMI = {};
 namespace {
 
 constexpr const char kRealHalPath[] = "/vendor/lib/hw/camera.msm8909.so";
-constexpr const char kTorchBrightness[] = "/sys/class/leds/torch_0/brightness";
+constexpr const char kTorchBrightness[] = "/sys/class/leds/flashlight/brightness";
 
-constexpr int kTorchCurrent = 125;
+constexpr int kTorchCurrent = 127;
 constexpr size_t kLegacyHmiSize = 0xb0;
 constexpr size_t kMaxOpenDevices = 4;
 constexpr const char kBackCameraId[] = "0";
@@ -42,9 +45,106 @@ bool gCamera0Open = false;
 struct OpenDevice {
     hw_device_t* dev;
     int (*realClose)(hw_device_t*);
+    camera_device_ops_t* realOps;
+    camera_device_ops_t wrappedOps;
     bool backCamera;
 };
 OpenDevice gOpenDevices[kMaxOpenDevices] = {};
+
+OpenDevice* FindOpenDevice(struct camera_device* device) {
+    hw_device_t* hwDev = reinterpret_cast<hw_device_t*>(device);
+    for (size_t i = 0; i < kMaxOpenDevices; i++) {
+        if (gOpenDevices[i].dev == hwDev) {
+            return &gOpenDevices[i];
+        }
+    }
+    return nullptr;
+}
+
+int ShimSetParameters(struct camera_device* device, const char* params) {
+    pthread_mutex_lock(&gLock);
+    OpenDevice* slot = FindOpenDevice(device);
+    int (*realSetParams)(struct camera_device*, const char*) =
+            (slot != nullptr && slot->realOps != nullptr) ? slot->realOps->set_parameters : nullptr;
+    pthread_mutex_unlock(&gLock);
+
+    if (realSetParams == nullptr) {
+        return -ENOSYS;
+    }
+    return realSetParams(device, params);
+}
+
+void ReplaceParamValue(std::string& params, const char* key, const char* oldVal, const char* newVal) {
+    std::string target = std::string(key) + oldVal;
+    size_t pos = params.find(target);
+    if (pos != std::string::npos && (pos == 0 || params[pos - 1] == ';')) {
+        size_t end = pos + target.size();
+        if (end == params.size() || params[end] == ';') {
+            params.replace(pos + strlen(key), strlen(oldVal), newVal);
+        }
+    }
+}
+
+void RemoveFromParamList(std::string& params, const char* key, const char* token) {
+    size_t pos = params.find(key);
+    if (pos == std::string::npos || (pos > 0 && params[pos - 1] != ';')) {
+        return;
+    }
+    size_t valStart = pos + strlen(key);
+    size_t valEnd = params.find(';', valStart);
+    if (valEnd == std::string::npos) {
+        valEnd = params.size();
+    }
+    std::string list = params.substr(valStart, valEnd - valStart);
+    std::string out;
+    size_t i = 0;
+    while (i < list.size()) {
+        size_t comma = list.find(',', i);
+        if (comma == std::string::npos) {
+            comma = list.size();
+        }
+        std::string item = list.substr(i, comma - i);
+        if (item != token) {
+            if (!out.empty()) {
+                out.push_back(',');
+            }
+            out += item;
+        }
+        i = comma + 1;
+    }
+    params.replace(valStart, valEnd - valStart, out);
+}
+
+char* ShimGetParameters(struct camera_device* device) {
+    pthread_mutex_lock(&gLock);
+    OpenDevice* slot = FindOpenDevice(device);
+    char* (*realGetParams)(struct camera_device*) =
+            (slot != nullptr && slot->realOps != nullptr) ? slot->realOps->get_parameters : nullptr;
+    void (*realPutParams)(struct camera_device*, char*) =
+            (slot != nullptr && slot->realOps != nullptr) ? slot->realOps->put_parameters : nullptr;
+    pthread_mutex_unlock(&gLock);
+
+    if (realGetParams == nullptr) {
+        return nullptr;
+    }
+    char* raw = realGetParams(device);
+    if (raw == nullptr) {
+        return nullptr;
+    }
+    std::string fixed(raw);
+    if (realPutParams != nullptr) {
+        realPutParams(device, raw);
+    }
+    RemoveFromParamList(fixed, "video-size-values=", "1920x1080");
+    ReplaceParamValue(fixed, "video-size=", "1920x1080", "1280x720");
+    ReplaceParamValue(fixed, "preferred-preview-size-for-video=", "1920x1080", "1280x720");
+    return strdup(fixed.c_str());
+}
+
+void ShimPutParameters(struct camera_device* device, char* params) {
+    (void)device;
+    free(params);
+}
 
 int WriteBrightness(int value) {
     int fd = open(kTorchBrightness, O_WRONLY | O_CLOEXEC);
@@ -82,6 +182,15 @@ void TrackOpenedDevice(hw_device_t* device, bool backCamera) {
             gOpenDevices[i].realClose = device->close;
             gOpenDevices[i].backCamera = backCamera;
             device->close = ShimClose;
+            camera_device_t* camDev = reinterpret_cast<camera_device_t*>(device);
+            gOpenDevices[i].realOps = camDev->ops;
+            if (camDev->ops != nullptr) {
+                gOpenDevices[i].wrappedOps = *camDev->ops;
+                gOpenDevices[i].wrappedOps.set_parameters = ShimSetParameters;
+                gOpenDevices[i].wrappedOps.get_parameters = ShimGetParameters;
+                gOpenDevices[i].wrappedOps.put_parameters = ShimPutParameters;
+                camDev->ops = &gOpenDevices[i].wrappedOps;
+            }
             pthread_mutex_unlock(&gLock);
             return;
         }
@@ -126,8 +235,13 @@ int ShimClose(hw_device_t* device) {
         if (gOpenDevices[i].dev == device) {
             realClose = gOpenDevices[i].realClose;
             backCamera = gOpenDevices[i].backCamera;
+            camera_device_t* camDev = reinterpret_cast<camera_device_t*>(device);
+            if (gOpenDevices[i].realOps != nullptr) {
+                camDev->ops = gOpenDevices[i].realOps;
+            }
             gOpenDevices[i].dev = nullptr;
             gOpenDevices[i].realClose = nullptr;
+            gOpenDevices[i].realOps = nullptr;
             break;
         }
     }

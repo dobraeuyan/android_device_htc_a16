@@ -1,109 +1,77 @@
-# ============================================================================
-# ============================================================================
-etc/acdbdata/MTP/Bluetooth_cal.acdb:vendor/etc/acdbdata/MTP/Bluetooth_cal.acdb
-etc/acdbdata/MTP/General_cal.acdb:vendor/etc/acdbdata/MTP/General_cal.acdb
-etc/acdbdata/MTP/Global_cal.acdb:vendor/etc/acdbdata/MTP/Global_cal.acdb
-etc/acdbdata/MTP/Handset_cal.acdb:vendor/etc/acdbdata/MTP/Handset_cal.acdb
-etc/acdbdata/MTP/Hdmi_cal.acdb:vendor/etc/acdbdata/MTP/Hdmi_cal.acdb
-etc/acdbdata/MTP/Headset_cal.acdb:vendor/etc/acdbdata/MTP/Headset_cal.acdb
-etc/acdbdata/MTP/Speaker_cal.acdb:vendor/etc/acdbdata/MTP/Speaker_cal.acdb
+etc/media_profiles.xml:vendor/etc/media_profiles.xml|30cd8f1ef7244ea41476064c8204c72604c3ab6a
+etc/media_profiles.xml:vendor/etc/media_profiles_V1_0.xml|30cd8f1ef7244ea41476064c8204c72604c3ab6a
 
-# ============================================================================
-# ============================================================================
-etc/media_profiles.xml:vendor/etc/media_profiles.xml
-etc/media_profiles.xml:vendor/etc/media_profiles_V1_0.xml
-lib/hw/camera.msm8909.so:vendor/lib/hw/camera.vendor.msm8909.so
+vendor/lib/libmmcamera2_isp_modules.so|4d0b0a07faffff7f545228333e3c04c6dfc69075
+vendor/lib/libmmcamera2_sensor_modules.so|5c6b4c3e4cb7b568aefee7173a501837ead227d8|cf49bd8df8d7e088e03f86d0ee506be0ea912e60
+vendor/lib/libmmcamera_ov8858_htc.so|e0b546a0ee1ad747c49a81fc25a71f744a5bbc55|57dfaa6b197720ddc8d6cf26116e0b0cc3ab2c3a
+vendor/lib/libmmcamera_s5k5e_htc.so|e2026012d30041831c2b9f42e1f6fac1798f2f35
+vendor/lib/libmmcamera_ov2680_htc.so|7d95addfdad5c6567e44c4d9c033628493969cf8
+vendor/lib/libmmcamera_ov2680_XDnCA_htc.so|6bcbc2be186a4b52906ae6e14e0bdb172c30667b
+vendor/lib/libmmcamera_dw9761b_eeprom.so|d3003fa466e11705daa46672272ef474131b4d4f
+vendor/lib/libmmcamera_ofilm_oty5f03_eeprom.so|6e8e0fb88d8f6fb6524727f81f30b41c2c5a24cc
+vendor/lib/libhtc_common.so|a688319bde9e06d6b166a5b4486b3a853f165e9e
 
-# ============================================================================
-# ============================================================================
-vendor/lib/libmmcamera2_sensor_modules.so
-vendor/lib/libmmcamera_ov8858_htc.so
-vendor/lib/libmmcamera_s5k5e_htc.so
-vendor/lib/libmmcamera_ov2680_htc.so
-vendor/lib/libmmcamera_ov2680_XDnCA_htc.so
-vendor/lib/libmmcamera_dw9761b_eeprom.so
-vendor/lib/libmmcamera_ofilm_oty5f03_eeprom.so
+lib/libawb_calibration.so:vendor/lib/libawb_calibration.so|684275ae37703e11fd7b4d62d9a9fb9128804aa8
+vendor/lib/libactuator_ti201_act.so|e7c788a39ea4f8447eee1768cc033a0235c7e930
+vendor/lib/libactuator_ti201_act_camera.so|9a6634a051dda034beb9c19e421f360ac2c016de
+vendor/lib/libactuator_ti201_act_camcorder.so|ac5f7638feb12e33aa8fc0c02742aca423bcff13
+vendor/lib/libactuator_dw9761b.so|71534f30f049c740f0718ffd532d09a6383943ba
+vendor/lib/libactuator_dw9761b_camera.so|0ac33eb373044549db89fdc838a47d5ad5ab6a08
+vendor/lib/libactuator_dw9761b_camcorder.so|fbecf1cc3534700940ee2cefdbec511fa7233dee
 
-# ============================================================================
-# ============================================================================
-lib/libawb_calibration.so:vendor/lib/libawb_calibration.so
-vendor/lib/libactuator_ti201_act.so
-vendor/lib/libactuator_ti201_act_camera.so
-vendor/lib/libactuator_ti201_act_camcorder.so
-vendor/lib/libactuator_dw9761b.so
-vendor/lib/libactuator_dw9761b_camera.so
-vendor/lib/libactuator_dw9761b_camcorder.so
+vendor/lib/libchromatix_ov8858_htc_common.so|7adb06d6c6f6a689a6e5d0085c3315057a2e5a10
+vendor/lib/libchromatix_ov8858_htc_default_video.so|75e8a13a67b8ccba8eb7b073acf303941e81fbc5|76e426a4acb1e6ef60e4bd1741c8483f1434e2fa
+vendor/lib/libchromatix_ov8858_htc_hdr.so|5207a29891757451a4b95057fb5ee7b5bd718727|963b47dab5601aea15e42763db956649457c8d45
+vendor/lib/libchromatix_ov8858_htc_hdr_16_9.so|87fc8c754898c78b7cbbb1ecf57fa59ef066ce36|2e100f3237701e47d90984e6ba74b2a5dde28666
+vendor/lib/libchromatix_ov8858_htc_hfr_60fps.so|f6349fa6907adbb85edb7bd42011483b9a5a84ca|3f12252c5b208a6b889d647a8e583bfcfb1c297e
+vendor/lib/libchromatix_ov8858_htc_hfr_90fps.so|8ae3e043b171e1472c5423c715e31e597f798233|c4dc016c63c8fc37d3e5d2a3676c865d0c637f6e
+vendor/lib/libchromatix_ov8858_htc_hfr_120fps.so|87c5ace54a0cff93520e31e4a63cbbf6120fe1d6|99406fd4dffdb350e41485bab2fd77b275921267
+vendor/lib/libchromatix_ov8858_htc_liveshot.so|16e8ed6855d0d7b10660933383c4dbcd6f9e853b|44f65fad0a63dc12536d8cafe9d6956510957083
+vendor/lib/libchromatix_ov8858_htc_liveshot_16_9.so|b51f5b4ce62744e5205b1a6c9c613b5eec4774cc|8327f9040fc030e08a43870789083d6489afe3de
+vendor/lib/libchromatix_ov8858_htc_night.so|b98470e749278fab50aecd919ab5a8b83c26dca8|5e2b5abcc37765d9bd3ff01c7e5b0511238f0c8d
+vendor/lib/libchromatix_ov8858_htc_night_16_9.so|ee3b410cea2c80fcb758c2c2a1dbc0f3c05f1307|15c00ccd6bffbff4d194cd966bea44b7ed972150
+vendor/lib/libchromatix_ov8858_htc_preview.so|88b8881acffd4288b5be90c4d543251e99041520|e20b76d23cec5528920fdb0539fbba04fe1bdd0e
+vendor/lib/libchromatix_ov8858_htc_preview_16_9.so|8756d62c1059184891097b01bbf04384005c69a0|3153f91532bdca3530203c43d0f7e473b497dce2
+vendor/lib/libchromatix_ov8858_htc_qtr_15fps.so|82fa27e94e1fc05f1556cc5435ecc6cfe1d4ceeb|d6a3d3fb00a3ad99f30e938b2e9d00ec0753dd7a
+vendor/lib/libchromatix_ov8858_htc_snapshot.so|874f663f69b5530b4839f300decaec363cdeffa6|d764a50dc75892d654772f596d9cf434726bd21f
+vendor/lib/libchromatix_ov8858_htc_zsl.so|ea4e5229590e8283059ce17503f7833ce7489202|fb6d8c72e5c01b55af3d2eeb38f12607005173bd
+vendor/lib/libchromatix_s5k5e_htc_common.so|a1f0e4d8fdca8b8c0208b57367a86beb9b257594
+vendor/lib/libchromatix_s5k5e_htc_default_video.so|2f0a1d5afa0bda72cecdd7732dd49c276df6c699|c3faa27359983332d4875300f6d733fce7befbf2
+vendor/lib/libchromatix_s5k5e_htc_hdr.so|1fa75c36dc486a6a7a6d89dc7449bc918a53e2f6|d17e1e7afabd1c1c9d1bb86c2c08842ad850cb02
+vendor/lib/libchromatix_s5k5e_htc_preview.so|6bc7f025912e381fa819d4e1acf46b03ad20e8e3|2b81a70d650a64d2cb635436b62eb626892fb0cb
+vendor/lib/libchromatix_s5k5e_htc_qtr_15fps.so|c3889d32a051fb4ef3a25ad322bc428e05f5d835
+vendor/lib/libchromatix_s5k5e_htc_qtr_15fps_onelane.so|c90d8f728195cf64515d4ef518bab90909b339db
+vendor/lib/libchromatix_s5k5e_htc_snapshot.so|43dd55a5b484ce592be48066973035682cabf77a|e3f361dd7169db7dae3bd634fa4162cb75faa1e5
+vendor/lib/libchromatix_ov2680_htc_common.so|971695b2079875bda394423a91230a84d6f90188
+vendor/lib/libchromatix_ov2680_htc_default_video.so|07d9fe22e19d92ce7496cc1065ce28158938f8f4
+vendor/lib/libchromatix_ov2680_htc_hdr.so|1356a0e5d302c528554669c7047004ad26df152d
+vendor/lib/libchromatix_ov2680_htc_preview.so|fe110b798c072b3f9df5548d7a14b8a274dbbdae
+vendor/lib/libchromatix_ov2680_htc_preview_15fps.so|5aa6da1262ef459f8e38c5c38fcd542670605ed0
+vendor/lib/libchromatix_ov2680_htc_snapshot.so|cdab6844b041996977039a6956f5f28a23d0d225
 
-# ============================================================================
-# ============================================================================
-vendor/lib/libchromatix_ov8858_htc_common.so
-vendor/lib/libchromatix_ov8858_htc_default_video.so
-vendor/lib/libchromatix_ov8858_htc_hdr.so
-vendor/lib/libchromatix_ov8858_htc_hdr_16_9.so
-vendor/lib/libchromatix_ov8858_htc_hfr_60fps.so
-vendor/lib/libchromatix_ov8858_htc_hfr_90fps.so
-vendor/lib/libchromatix_ov8858_htc_hfr_120fps.so
-vendor/lib/libchromatix_ov8858_htc_liveshot.so
-vendor/lib/libchromatix_ov8858_htc_liveshot_16_9.so
-vendor/lib/libchromatix_ov8858_htc_night.so
-vendor/lib/libchromatix_ov8858_htc_night_16_9.so
-vendor/lib/libchromatix_ov8858_htc_preview.so
-vendor/lib/libchromatix_ov8858_htc_preview_16_9.so
-vendor/lib/libchromatix_ov8858_htc_qtr_15fps.so
-vendor/lib/libchromatix_ov8858_htc_snapshot.so
-vendor/lib/libchromatix_ov8858_htc_zsl.so
-vendor/lib/libchromatix_s5k5e_htc_common.so
-vendor/lib/libchromatix_s5k5e_htc_default_video.so
-vendor/lib/libchromatix_s5k5e_htc_hdr.so
-vendor/lib/libchromatix_s5k5e_htc_preview.so
-vendor/lib/libchromatix_s5k5e_htc_qtr_15fps.so
-vendor/lib/libchromatix_s5k5e_htc_qtr_15fps_onelane.so
-vendor/lib/libchromatix_s5k5e_htc_snapshot.so
-vendor/lib/libchromatix_ov2680_htc_common.so
-vendor/lib/libchromatix_ov2680_htc_default_video.so
-vendor/lib/libchromatix_ov2680_htc_hdr.so
-vendor/lib/libchromatix_ov2680_htc_preview.so
-vendor/lib/libchromatix_ov2680_htc_preview_15fps.so
-vendor/lib/libchromatix_ov2680_htc_snapshot.so
+bin/qseecomd:vendor/bin/qseecomd|11b34b6a271db08411625b51770cc1a6f6406e6b
+vendor/lib/hw/gatekeeper.msm8909.so|b574ede04b484e80f9ece9e85dbf10757c171a4e
+vendor/firmware/keymaster.b00:vendor/firmware/keymaster/keymaster.b00|053a490771bfe5755374e9e04ef8b1d8ce9182f0
+vendor/firmware/keymaster.b01:vendor/firmware/keymaster/keymaster.b01|72265d207c46cb84b5d4aca69d463dc65c5bb307
+vendor/firmware/keymaster.b02:vendor/firmware/keymaster/keymaster.b02|ba149f4934e1f83aa488808a3738eb129df6494b
+vendor/firmware/keymaster.b03:vendor/firmware/keymaster/keymaster.b03|ae61b7e83010717aca39e9d08e8f2364e4fd26f0
+vendor/firmware/keymaster.mdt:vendor/firmware/keymaster/keymaster.mdt|dfd93f9462a5a273fb5c0728b8239fd22f001ecb
 
-# ============================================================================
-# ============================================================================
-vendor/lib/libhtc_common.so
+bin/rmt_storage:vendor/bin/rmt_storage_htc|292b59404b3a4ae479b3e34bfe6776da8e67a7d2
+vendor/lib/libtime_genoff.so|75b82e1abcaf870c058610e75aebc23448f93096
+vendor/lib/libril-qc-qmi-1.so|5013c619a6f227a93b7a78d96ab8ceb06aa2d811
+vendor/lib/libqdp.so|4a166194c4d1ef52d8ed53978030e2c0d81dfe85
 
-# ============================================================================
-# ============================================================================
+vendor/lib/libcneapiclient.so|ceccdc725d38cff4308ea36b8d40be979155f3f3
+lib/libcnefeatureconfig.so:vendor/lib/libcnefeatureconfig.so|3209084667645b416bd8ee8b4ed97512df37811d
+lib/libstlport.so:vendor/lib/libstlport.so|2876f187a7fbc06bb77dc50554dd3d90370b2b06
 
-# ============================================================================
-# ============================================================================
-vendor/firmware/libpn548_fw.so
+etc/firmware/venus.b00:vendor/firmware/venus.b00|05d88e1a92cc957408878687d7d2ee6a5f588061
+etc/firmware/venus.b01:vendor/firmware/venus.b01|68fb772024194bebfb391c777340f74dcc70cd42
+etc/firmware/venus.b02:vendor/firmware/venus.b02|2170e54113228109eba0d439268b175db5ff4ff2
+etc/firmware/venus.b03:vendor/firmware/venus.b03|066e308298ebed66f3be7d278286ce609795f2d6
+etc/firmware/venus.b04:vendor/firmware/venus.b04|c1756e0567d10a1173f481cd367ff4637b2dd77f
+etc/firmware/venus.mbn:vendor/firmware/venus.mbn|90aef9cfc792692bf77dd7d19ab162a38ff363d9
+etc/firmware/venus.mdt:vendor/firmware/venus.mdt|919818d41740a966a89a8896a70e1b554bb8afca
 
-# ============================================================================
-# ============================================================================
-
-# ============================================================================
-# ============================================================================
-
-# ============================================================================
-# ============================================================================
-bin/rmt_storage:vendor/bin/rmt_storage_htc
-vendor/lib/libtime_genoff.so
-
-lib/librmnetctl.so:vendor/lib/htc-netmgr/librmnetctl.so|b30a55440fb1c2622a75bbb4b7394c9c4e9694bc
-vendor/lib/libcneapiclient.so:vendor/lib/htc-netmgr/libcneapiclient.so|0d1d4b9f78704232149b09b744753df569458576
-lib/libcnefeatureconfig.so:vendor/lib/htc-netmgr/libcnefeatureconfig.so|40c2baf03111687fca5c84cc0a5a7ade40ca7c02
-lib/libstlport.so:vendor/lib/htc-netmgr/libstlport.so|468aed0ed8f603171c724bdc5d5630d039460526
-
-# ============================================================================
-# ============================================================================
-etc/firmware/venus.b00|05d88e1a92cc957408878687d7d2ee6a5f588061:vendor/firmware/venus.b00
-etc/firmware/venus.b01|68fb772024194bebfb391c777340f74dcc70cd42:vendor/firmware/venus.b01
-etc/firmware/venus.b02|2170e54113228109eba0d439268b175db5ff4ff2:vendor/firmware/venus.b02
-etc/firmware/venus.b03|066e308298ebed66f3be7d278286ce609795f2d6:vendor/firmware/venus.b03
-etc/firmware/venus.b04|c1756e0567d10a1173f481cd367ff4637b2dd77f:vendor/firmware/venus.b04
-etc/firmware/venus.mbn|90aef9cfc792692bf77dd7d19ab162a38ff363d9:vendor/firmware/venus.mbn
-etc/firmware/venus.mdt|919818d41740a966a89a8896a70e1b554bb8afca:vendor/firmware/venus.mdt
-
-# ============================================================================
-# ============================================================================
-
-etc/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin:vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+etc/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin:vendor/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin|a8798eca79fb03c293dd21a958680c10ed9889b2|9611a95e8839b3c185933aa97eac949dbaf66b1a
